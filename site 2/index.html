@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="Portfolio de Firmin TDG, en formation en gestion de projet 360° : stratégie, planification, coordination et pilotage de la performance.">
+  <title>Firmin TDG — Portfolio Gestion de projet 360°</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --surface-soft: #eeede8;
+      --ink: #202321;
+      --muted: #626864;
+      --line: #deded8;
+      --blue: #1d64a6;
+      --blue-soft: #e5f2fc;
+      --green: #28734f;
+      --green-soft: #e8f1ec;
+      --orange: #8f531d;
+      --orange-soft: #fbebde;
+      --shadow: 0 18px 54px rgba(25, 31, 28, .08);
+      --radius: 18px;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-radius: 4px; }
+    .skip-link { position: absolute; left: 12px; top: -60px; z-index: 10; padding: 12px 16px; background: var(--surface); color: var(--ink); border-radius: 8px; }
+    .skip-link:focus { top: 12px; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .site-header { padding: 22px 0; }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .brand { font-weight: 760; letter-spacing: -.035em; text-decoration: none; font-size: 1.08rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 24px; margin: 0; padding: 0; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: .94rem; text-decoration: none; }
+    .nav-links a:hover { color: var(--blue); }
+    .hero { padding: 56px 0 48px; }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; gap: 54px; align-items: center; }
+    .eyebrow { margin: 0 0 18px; color: var(--blue); font-size: .78rem; font-weight: 760; letter-spacing: .13em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 720px; margin-bottom: 22px; font-size: clamp(2.75rem, 5.6vw, 5rem); line-height: 1.01; letter-spacing: -.065em; font-weight: 770; }
+    .hero-copy { max-width: 620px; color: var(--muted); font-size: clamp(1.05rem, 1.55vw, 1.22rem); line-height: 1.65; }
+    .hero-copy strong { color: var(--ink); font-weight: 650; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 11px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); text-decoration: none; font-size: .95rem; font-weight: 680; transition: transform .18s ease, border-color .18s ease; }
+    .button:hover { transform: translateY(-2px); border-color: var(--blue); }
+    .button--primary { color: #fff; background: var(--blue); border-color: var(--blue); }
+    .button--primary:hover { color: #fff; }
+    .hero-figure { position: relative; margin: 0; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); transform: rotate(.4deg); }
+    .hero-figure img { display: block; width: 100%; height: auto; border-radius: 9px; }
+    .hero-figure figcaption { padding: 12px 6px 2px; color: var(--muted); font-size: .82rem; }
+    .section { padding: 70px 0; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 30px; }
+    .section-heading h2 { margin-bottom: 0; font-size: clamp(2rem, 3.4vw, 3.2rem); letter-spacing: -.05em; line-height: 1.08; }
+    .section-heading p { max-width: 430px; margin: 0; color: var(--muted); }
+    .skills { background: var(--surface); border-block: 1px solid var(--line); }
+    .skill-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--line); }
+    .skill { padding: 24px 22px 24px 0; }
+    .skill + .skill { padding-left: 22px; border-left: 1px solid var(--line); }
+    .skill-number { display: block; margin-bottom: 23px; color: var(--blue); font-size: .83rem; font-weight: 750; letter-spacing: .08em; }
+    .skill h3 { margin-bottom: 9px; font-size: 1.05rem; letter-spacing: -.02em; }
+    .skill p { margin-bottom: 0; color: var(--muted); font-size: .94rem; }
+    .case { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(290px, .88fr); gap: 44px; padding: 36px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 30px rgba(25,31,28,.035); }
+    .case + .case { margin-top: 24px; }
+    .case--aura { grid-template-columns: minmax(0, 1fr) minmax(310px, .78fr); }
+    .case-label { display: inline-block; margin-bottom: 15px; color: var(--blue); font-size: .76rem; font-weight: 760; letter-spacing: .1em; text-transform: uppercase; }
+    .case h3 { max-width: 680px; margin-bottom: 14px; font-size: clamp(1.75rem, 3vw, 2.55rem); line-height: 1.12; letter-spacing: -.045em; }
+    .case-lede { max-width: 700px; margin-bottom: 22px; color: var(--muted); font-size: 1.02rem; }
+    .case h4 { margin: 23px 0 9px; font-size: .92rem; letter-spacing: .015em; }
+    .case-list { margin: 0; padding-left: 20px; color: var(--muted); }
+    .case-list li { padding: 3px 0; }
+    .case-side { align-self: start; padding: 24px; background: var(--surface-soft); border-radius: 12px; }
+    .metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0 6px; }
+    .metric { min-width: 0; padding: 14px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+    .metric strong { display: block; margin-bottom: 3px; color: var(--blue); font-size: clamp(1.2rem, 2vw, 1.7rem); line-height: 1.15; letter-spacing: -.04em; }
+    .metric span { display: block; color: var(--muted); font-size: .78rem; line-height: 1.35; }
+    .small-note { margin: 14px 0 0; color: var(--muted); font-size: .82rem; }
+    .deliverables { display: grid; gap: 10px; margin-top: 18px; }
+    .file-link { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 50px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 9px; text-decoration: none; font-size: .91rem; font-weight: 650; }
+    .file-link:hover { border-color: var(--blue); color: var(--blue); }
+    .file-type { flex: none; color: var(--muted); font-size: .74rem; font-weight: 700; letter-spacing: .05em; }
+    .axis-list { display: grid; gap: 0; margin: 20px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+    .axis-list li { display: grid; grid-template-columns: 84px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .axis-list strong { color: var(--blue); font-size: .82rem; }
+    .axis-list span { color: var(--muted); font-size: .92rem; }
+    .trello-flow { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; margin: 16px 0 0; padding: 0; list-style: none; }
+    .trello-flow li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .91rem; }
+    .trello-flow b { color: var(--ink); font-weight: 680; }
+    .resources { background: var(--surface); border-block: 1px solid var(--line); }
+    .resource-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .resource { display: flex; flex-direction: column; min-height: 230px; padding: 26px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+    .resource .file-type { margin-bottom: 20px; }
+    .resource h3 { margin-bottom: 10px; font-size: 1.22rem; letter-spacing: -.025em; }
+    .resource p { flex: 1; margin-bottom: 18px; color: var(--muted); font-size: .94rem; }
+    .resource a { align-self: flex-start; color: var(--blue); font-size: .91rem; font-weight: 700; text-underline-offset: 4px; }
+    .about { display: grid; grid-template-columns: .7fr 1.3fr; gap: 44px; align-items: start; }
+    .about h2 { margin: 0; font-size: clamp(2rem, 3.3vw, 3rem); line-height: 1.06; letter-spacing: -.05em; }
+    .about-copy { max-width: 720px; color: var(--muted); font-size: 1.08rem; }
+    .about-copy strong { color: var(--ink); }
+    .footer { padding: 24px 0 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    @media (max-width: 900px) {
+      .hero-grid, .case, .case--aura, .about { grid-template-columns: 1fr; }
+      .hero-grid { gap: 34px; }
+      .hero-figure { max-width: 700px; transform: none; }
+      .case { gap: 26px; padding: 26px; }
+      .skill-grid { grid-template-columns: repeat(2, 1fr); }
+      .skill:nth-child(3) { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+      .skill:nth-child(4) { border-top: 1px solid var(--line); }
+      .skill:nth-child(2) { border-left: 1px solid var(--line); }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 32px, var(--max)); }
+      .site-header { padding: 16px 0; }
+      .nav { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .nav-links { gap: 10px 18px; }
+      .hero { padding: 42px 0 34px; }
+      h1 { font-size: clamp(2.6rem, 13vw, 3.5rem); }
+      .hero-copy { font-size: 1rem; }
+      .section { padding: 52px 0; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .skill-grid { grid-template-columns: 1fr; }
+      .skill, .skill + .skill { padding: 18px 0; border-left: 0; border-top: 1px solid var(--line); }
+      .skill:first-child { border-top: 0; }
+      .skill-number { margin-bottom: 12px; }
+      .case { padding: 20px; }
+      .case-side { padding: 18px; }
+      .metric-grid { grid-template-columns: 1fr; }
+      .metric { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+      .metric strong { margin: 0; }
+      .metric span { max-width: 48%; text-align: right; }
+      .axis-list li { grid-template-columns: 1fr; gap: 3px; }
+      .trello-flow { grid-template-columns: 1fr; }
+      .resource-list { grid-template-columns: 1fr; }
+      .resource { min-height: auto; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #191919;
+        --surface: #202020;
+        --surface-soft: #272725;
+        --ink: #f4f4f1;
+        --muted: rgba(255,255,255,.68);
+        --line: rgba(255,255,255,.18);
+        --blue: #75b5f4;
+        --blue-soft: #263b4c;
+        --green: #72bc8f;
+        --green-soft: #263b30;
+        --orange: #e6a66f;
+        --orange-soft: #413226;
+        --shadow: 0 18px 54px rgba(0,0,0,.22);
+      }
+      .button--primary { color: #111; }
+      .button--primary:hover { color: #111; }
+      .metric strong, .resource a, .skill-number, .case-label { color: var(--blue); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#accueil" aria-label="Firmin TDG, accueil">Firmin TDG</a>
+      <nav aria-label="Navigation principale">
+        <ul class="nav-links">
+          <li><a href="#competences">Compétences</a></li>
+          <li><a href="#projets">Projets</a></li>
+          <li><a href="#livrables">Livrables</a></li>
+          <li><a href="#profil">Profil</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" id="accueil">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Portfolio · Gestion de projet 360° · Formation en cours</p>
+          <h1>Structurer les idées. Faire avancer les projets.</h1>
+          <p class="hero-copy">Je développe une approche complète de la gestion de projet marketing et communication : <strong>du diagnostic à la planification, de la coordination au pilotage de la performance.</strong></p>
+          <div class="hero-actions">
+            <a class="button button--primary" href="#projets">Découvrir mes projets <span aria-hidden="true">↘</span></a>
+            <a class="button" href="#livrables">Voir les livrables</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <img src="assets/rapport-codir-synthese.jpg" alt="Extrait du rapport CODIR de formation : synthèse annuelle, indicateurs d’acquisition et arbitrages." width="1467" height="825">
+          <figcaption>Extrait du rapport CODIR de formation : synthèse et décisions proposées.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section skills" id="competences">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">Savoir-faire en développement</p><h2>Une vision projet à 360°</h2></div>
+          <p>Des compétences mobilisées pour relier les objectifs, les moyens, les équipes et les résultats.</p>
+        </div>
+        <div class="skill-grid">
+          <article class="skill"><span class="skill-number">01 / STRATÉGIE</span><h3>Diagnostic marketing</h3><p>Auditer la performance, segmenter les cibles et contribuer à la plateforme de marque.</p></article>
+          <article class="skill"><span class="skill-number">02 / CADRAGE</span><h3>Planification & budget</h3><p>Construire un plan d’action, un rétroplanning, un budget et des outils de suivi.</p></article>
+          <article class="skill"><span class="skill-number">03 / COORDINATION</span><h3>Pilotage d’équipe</h3><p>Rédiger des briefs, coordonner des prestataires, animer les réunions et les outils collaboratifs.</p></article>
+          <article class="skill"><span class="skill-number">04 / PERFORMANCE</span><h3>Communication 360°</h3><p>Orchestrer campagnes et événements, suivre les KPI, le ROI et le reporting.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projets">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">Sélection de cas pratiques</p><h2>Des livrables qui racontent une méthode</h2></div>
+          <p>Chaque projet relie un objectif à des outils concrets, des décisions et un mode de suivi.</p>
+        </div>
+
+        <article class="case">
+          <div>
+            <span class="case-label">Cas de formation · Marketing & performance</span>
+            <h3>Du cockpit de performance aux arbitrages CODIR</h3>
+            <p class="case-lede">Structurer une lecture de la performance qui aide à comprendre les écarts et à formuler des décisions : <strong>quoi se passe-t-il, pourquoi, et que faire ensuite&nbsp;?</strong></p>
+            <h4>Ma démarche</h4>
+            <ul class="case-list">
+              <li>Organiser les indicateurs autour des unit economics : acquisition, valeur client, rentabilité et ROI sur marge.</li>
+              <li>Relier les seuils d’alerte à un diagnostic et à des arbitrages opérationnels.</li>
+              <li>Présenter les recommandations et leur suivi dans un format destiné au comité de direction.</li>
+            </ul>
+            <div class="deliverables" aria-label="Livrables du cas CODIR">
+              <a class="file-link" href="livrables/pilotage-codir/rapport-codir-2026.pptx" download><span>Rapport d’activité & arbitrages 2026</span><span class="file-type">PPTX ↓</span></a>
+              <a class="file-link" href="livrables/pilotage-codir/cockpit-codir-v2.xlsx" download><span>Cockpit de pilotage CODIR — v2</span><span class="file-type">XLSX ↓</span></a>
+            </div>
+          </div>
+          <aside class="case-side" aria-label="Repères du cas pratique">
+            <p class="eyebrow">Repères du dossier</p>
+            <div class="metric-grid">
+              <div class="metric"><strong>1&nbsp;265</strong><span>nouveaux clients dans le scénario annuel</span></div>
+              <div class="metric"><strong>149,80&nbsp;€</strong><span>CPA moyen pondéré présenté</span></div>
+              <div class="metric"><strong>+122,6&nbsp;%</strong><span>ROI net sur marge, pour une cible de +150&nbsp;%</span></div>
+            </div>
+            <p class="small-note">Chiffres issus du cas pratique fourni. Ils illustrent le dossier de formation et ne sont pas présentés comme des résultats d’une mission client.</p>
+          </aside>
+        </article>
+
+        <article class="case case--aura">
+          <div>
+            <span class="case-label">Cas de formation · Organisation & acquisition</span>
+            <h3>Ordonner la refonte digitale d’AURA Rénovation</h3>
+            <p class="case-lede">Un plan opérationnel qui relie l’amélioration du parcours de devis, l’expérience mobile et la réactivation CRM.</p>
+            <ul class="axis-list" aria-label="Axes du plan d'action">
+              <li><strong>AXE 01</strong><span>Optimisation du processus de devis et réduction des délais.</span></li>
+              <li><strong>AXE 02</strong><span>Refonte de l’expérience mobile et du tunnel de demande.</span></li>
+              <li><strong>AXE 03</strong><span>Segmentation CRM et activation marketing multicanal.</span></li>
+            </ul>
+            <div class="deliverables" aria-label="Livrables AURA Rénovation">
+              <a class="file-link" href="livrables/aura-renovation/feuille-de-route-aura-renovation.xlsx" download><span>Feuille de route opérationnelle</span><span class="file-type">XLSX ↓</span></a>
+              <a class="file-link" href="#trello-board"><span>Découvrir la structure du tableau Trello</span><span class="file-type">APERÇU ↘</span></a>
+            </div>
+          </div>
+          <aside class="case-side" id="trello-board">
+            <p class="eyebrow">Organisation du travail</p>
+            <div class="metric-grid">
+              <div class="metric"><strong>3</strong><span>axes stratégiques</span></div>
+              <div class="metric"><strong>8</strong><span>actions planifiées dans la feuille de route</span></div>
+              <div class="metric"><strong>5</strong><span>étapes de suivi sur le tableau Trello</span></div>
+            </div>
+            <h4>Colonnes de suivi</h4>
+            <ul class="trello-flow">
+              <li><b>Références</b><br><span class="small-note">Briefs et documents socles</span></li>
+              <li><b>À faire</b><br><span class="small-note">Actions à lancer</span></li>
+              <li><b>En cours</b><br><span class="small-note">Production et coordination</span></li>
+              <li><b>En validation</b><br><span class="small-note">Contrôle et arbitrages</span></li>
+              <li><b>Terminé</b><br><span class="small-note">Éléments clôturés</span></li>
+            </ul>
+            <p class="small-note">La copie de portfolio ne contient pas de lien d’invitation Trello. L’accès au tableau est à partager séparément si sa diffusion est autorisée.</p>
+          </aside>
+        </article>
+      </div>
+    </section>
+
+    <section class="section resources" id="livrables">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">Bibliothèque</p><h2>Autres livrables</h2></div>
+          <p>Des supports complémentaires pour montrer différentes formes de reporting et de pilotage.</p>
+        </div>
+        <div class="resource-list">
+          <article class="resource">
+            <span class="file-type">PDF · 13 PAGES</span>
+            <h3>Rapport d’activité mensuel — analyse & recommandations</h3>
+            <p>Un support de synthèse autour des résultats, de l’analyse financière et des recommandations de pilotage.</p>
+            <a href="livrables/ressources/rapport-mensuel-analyse-recommandations.pdf" target="_blank" rel="noopener">Ouvrir le rapport <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="resource">
+            <span class="file-type">EXCEL · TABLEAU DE BORD</span>
+            <h3>Tableau de bord de pilotage de la performance</h3>
+            <p>Un support complémentaire de suivi mensuel : budget, acquisition, chiffre d’affaires et indicateurs de rentabilité.</p>
+            <a href="livrables/ressources/tableau-de-bord-performance.xlsx" download>Télécharger le classeur <span aria-hidden="true">↓</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="profil">
+      <div class="wrap about">
+        <div><p class="eyebrow">À propos</p><h2>Une posture structurée, orientée résultats.</h2></div>
+        <div class="about-copy">
+          <p>En formation en <strong>gestion de projet 360°</strong>, je développe une capacité à passer de l’intention à l’exécution : clarifier l’objectif, rendre le plan lisible, coordonner les contributeurs et suivre les résultats.</p>
+          <p>Les livrables présentés sont des <strong>cas et supports de formation</strong>. Ils montrent ma démarche de travail et les outils mobilisés, sans revendiquer de résultats clients non vérifiés.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner"><span>Firmin TDG · Portfolio Gestion de projet 360°</span><span>Site statique prêt pour GitHub Pages · Contact à ajouter avant publication</span></div>
+  </footer>
+</body>
+</html>

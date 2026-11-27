@@ -1,0 +1,6 @@
+Avant de publier le portfolio :
+[ ] Vérifier l'autorisation de diffusion des noms, chiffres et documents.
+[ ] Réconcilier le rapport PDF et le classeur complémentaire avec le dossier CODIR v2 avant de les présenter comme un même cas.
+[ ] Ne pas réintroduire le document Word d'origine sans retirer le lien d'invitation Trello.
+[ ] Ajouter un contact professionnel choisi par Firmin.
+[ ] Vérifier les liens de téléchargement sur le site GitHub Pages.
